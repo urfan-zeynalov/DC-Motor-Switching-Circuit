@@ -1,6 +1,6 @@
 # **DC Motor Switching Circuit**
 
-First time using TinkerCad: using an Arduino Uno R3 to control a DC motor through an NPN transistor switch, with proper current-limiting (1kOhm) and flyback protection by using a diode that creates a safe place for the voltage spike created by the motor when it turns off. This was built in TinkerCad, as I mentioned earlier, and is the beginning for future projects in power electronics.
+My first Tinkercad project: using an Arduino Uno R3 to control a DC motor through an NPN transistor switch, with proper current-limiting (1kOhm) and flyback protection by using a diode that creates a safe place for the voltage spike created by the motor when it turns off. It was built and simulated in Tinkercad, and it is the starting point for my motor-control and embedded projects.
 
 ## Schematic
 
@@ -44,30 +44,22 @@ Flyback Diode → placed in parallel with the motor, reverse-biased
 
 I_B = (5 V − 0.7 V) / 1 kΩ ≈ 4.3 mA
 
-**Is that enough to switch the motor fully on?**
-To saturate the transistor (use it as a switch, not an amplifier), the rule of thumb is I_B ≥ I_C / 10.
-
-- Motor current: I_C = ___ mA (measured in Tinkercad)
-- Needed base current: I_C / 10 = ___ mA
-- 4.3 mA ≥ ___ mA ✔
-
-**Within the 2N2222's limits?**
-The 2N2222 handles up to 600 mA collector current, so ___ mA is well within its rating.
-
 **Arduino pin safety:** 4.3 mA is far below the 20 mA recommended per pin.
 
 ## **Code**
 
-void setup() {  
-  pinMode(9, OUTPUT);  
+```cpp
+void setup() {
+  pinMode(9, OUTPUT);
 }
 
-void loop() {  
-  digitalWrite(9, HIGH);  
-  delay(1000);  
-  digitalWrite(9, LOW);  
-  delay(1000);  
+void loop() {
+  digitalWrite(9, HIGH);
+  delay(1000);
+  digitalWrite(9, LOW);
+  delay(1000);
 }
+```
 
 This turns the motor on and off in 1-second intervals — proof that the Arduino is successfully switching the higher-current circuit through the transistor.
 
